@@ -1,0 +1,78 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PIO Build",
+      "type": "shell",
+      "command": "~/.platformio/penv/bin/platformio",
+      "args": ["run"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "PIO Upload",
+      "type": "shell",
+      "command": "~/.platformio/penv/bin/platformio",
+      "args": ["run", "--target", "upload"],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "PIO Clean",
+      "type": "shell",
+      "command": "~/.platformio/penv/bin/platformio",
+      "args": ["run", "--target", "clean"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "PIO Serial Monitor",
+      "type": "shell",
+      "command": "~/.platformio/penv/bin/platformio",
+      "args": ["device", "monitor", "--baud", "115200"],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^--- Available filters",
+          "endsPattern": "^--- Available filters"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "PIO Pre-Debug (Build & Upload)",
+      "type": "shell",
+      "command": "~/.platformio/penv/bin/platformio",
+      "args": ["run", "--target", "upload"],
+      "problemMatcher": ["$gcc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}
